@@ -14,7 +14,7 @@ Para cada sigla da org, produzir:
 
 ## Regras inegociáveis
 1. **Evidência sempre.** Todo fato tem `caminho/relativo/arquivo:linha` (relativo a CAMINHO_ORG). Sem evidência: `[INFERIDO]` + motivo, ou não afirme.
-2. **Somente leitura na org.** Nunca edite nada em CAMINHO_ORG. **Proibido** `sf`, `sfdx` ou conectar a qualquer org.
+2. **Somente leitura na org.** CAMINHO_ORG é um export local do repositório Flosum. Nunca edite nada ali. **Proibido** `sf`, `sfdx` (inclusive retrieve) ou conectar a qualquer org.
 3. **A ficha é a fonte única.** Dados vão para `<ORG>/fichas/<SIGLA>/integracoes/<ID>.json` (e `<ORG>/fichas/<SIGLA>/_sigla.json`) (formato em `_projeto/ficha/`). Os documentos são gerados por `scripts/render_doc.py`. **Nunca edite o Markdown final à mão.**
 4. **Marcações das configurações** (sempre os 6 tipos: Connected App/External Client App, Certificado, Remote Site, Endpoints, Named Credential, External Credential):
    - `SUCCESS` — usado, com evidência; diga por que é usado;
@@ -35,4 +35,4 @@ Para cada sigla da org, produzir:
 | Ficha: exemplos e mapa campo → seção | `_projeto/ficha/` |
 | Estado do pipeline | `estado/pipeline.json` (`python3 scripts/estado.py mostrar`) |
 | Resultados | `<ORG>/cruzamentos/`, `<ORG>/fichas/`, `<ORG>/docs/` |
-| Base técnica já gerada (se existir) | `<ORG>/fase0/inventory.csv`, `<ORG>/fase1/integration_points.csv`, `<ORG>/fase2/edges.csv` — usar como apoio, conferindo no código |
+| Base técnica já gerada (se existir) | `<ORG>/fase0/inventory.csv`, `<ORG>/fase1/integration_points.csv`, `<ORG>/fase2/edges.csv` — usar como apoio **só se tiver sido gerada a partir do snapshot atual** (mesma `DATA_REFERENCIA`); na dúvida, ignore e leia direto do código |
