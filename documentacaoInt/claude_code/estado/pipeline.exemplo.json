@@ -1,0 +1,9 @@
+{
+  "passos": [
+    {"chave": "00-preparacao", "descricao": "config.json, settings, base técnica (inventário e grafo das fases 0-2, se existirem)", "status": "pendente"},
+    {"chave": "01-mapa-objetos", "descricao": "Integrações de saída/evento a partir dos objetos do Permission Set (skill mapear-objetos)", "status": "pendente"},
+    {"chave": "01-mapa-objetos:validacao", "descricao": "Validação independente do mapa (skill validar-cruzamento)", "status": "pendente"},
+    {"chave": "01E-mapa-entradas", "descricao": "Integrações de entrada (skill mapear-entradas)", "status": "pendente"},
+    {"chave": "01E-mapa-entradas:validacao", "descricao": "Validação independente do mapa de entradas", "status": "pendente"}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "sigla": "FNN",
+    "alias_repo": "<ALIAS_REPO>",
+    "data_revisao": "dd/mm/aaaa",
+    "comentarios_relevantes": "EXEMPLO FICTÍCIO — apague e preencha com dados da org."
+  },
+  "mermaid_sigla": "flowchart LR\n  SF[Salesforce] -->|carrinho-veiculo| EXT[<SistemaExterno>]",
+  "observacoes": []
+}

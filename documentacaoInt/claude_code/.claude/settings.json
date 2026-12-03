@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "TROQUE_PELO_CAMINHO_ORG"
+    ],
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(wc:*)",
+      "Bash(head:*)"
+    ],
+    "deny": [
+      "Bash(sf:*)",
+      "Bash(sfdx:*)",
+      "Edit(TROQUE_PELO_CAMINHO_ORG/**)",
+      "Write(TROQUE_PELO_CAMINHO_ORG/**)"
+    ]
+  }
+}

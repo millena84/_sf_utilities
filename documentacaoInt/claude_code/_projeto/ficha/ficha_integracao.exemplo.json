@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "org": "<ORG>",
+    "sigla": "FNN",
+    "id": "FNN-INT01",
+    "acao": "Enriquecimento do carrinho com a API de veículos",
+    "alias_curto": "carrinho-veiculo",
+    "alias_repo": "<ALIAS_REPO>",
+    "data_revisao": "dd/mm/aaaa",
+    "arquivo_doc": "FNN_INT01_enriquecimento_carrinho.md",
+    "jornadas_sigla": ["carrinho-veiculo"],
+    "comentarios_relevantes": "EXEMPLO FICTÍCIO — apague e preencha com dados da org.",
+    "status_secoes": {
+      "cartao": "produzido", "passos": "produzido", "ciclo_vida": "produzido", "caminho": "produzido",
+      "objetos_workflow": "pendente", "flows": "pendente", "sucesso_falha": "pendente", "retry": "pendente",
+      "ordem_limites": "pendente", "componentes": "pendente", "configuracoes": "pendente",
+      "relacionadas": "pendente", "evidencias": "produzido"
+    }
+  },
+  "cadeia": {"entrada": "inclusão de registro em <Objeto__c>", "saida": "GET na API <SistemaExterno>"},
+  "cartao": {
+    "objetivo": "Ao cadastrar um carrinho, consulta a API <SistemaExterno> e grava os dados do veículo no registro.",
+    "tipo": "outbound",
+    "sincronismo": "async",
+    "dependencias": "Named Credential <NC>; Custom Metadata <Tipo__mdt>"
+  },
+  "passos": [
+    {"passo": "1. Cadastro", "gatilho": "after insert em <Objeto__c>", "componentes": ["<ObjetoTrigger>", "<ObjetoTriggerHandler>", "<ConsultaQueueable>"], "saida": "Job assíncrono enfileirado"},
+    {"passo": "2. Consulta", "gatilho": "execução do Queueable", "componentes": ["<ConsultaQueueable>", "<ClienteCallout>", "<SistemaExterno>"], "saida": "Dados do veículo gravados no registro"}
+  ],
+  "ciclo_vida": [
+    {"fase": "Definição", "o_que_acontece": "O registro é criado e a trigger enfileira a consulta.", "quem_atua": "Usuário, ao salvar a tela"},
+    {"fase": "Consulta", "o_que_acontece": "O Queueable chama a API e grava o retorno.", "quem_atua": "Plataforma (assíncrono)"}
+  ],
+  "caminho": {
+    "participantes": ["Usuário", "<ObjetoTrigger>", "<ConsultaQueueable>", "<ClienteCallout>", "<SistemaExterno>"],
+    "mensagens": [
+      {"de": "Usuário", "para": "<ObjetoTrigger>", "rotulo": "after insert"},
+      {"de": "<ObjetoTrigger>", "para": "<ConsultaQueueable>", "rotulo": "enqueueJob"},
+      {"de": "<ConsultaQueueable>", "para": "<ClienteCallout>", "rotulo": "consultar(id)"},
+      {"de": "<ClienteCallout>", "para": "<SistemaExterno>", "rotulo": "GET /veiculos"}
+    ],
+    "explicacao": "A trigger só enfileira o trabalho; a chamada externa acontece no Queueable, fora da transação do usuário."
+  },
+  "objetos": [{"objeto": "<Objeto__c>", "papel": "Dados do carrinho; enriquecido com a API <SistemaExterno>"}],
+  "acessos": [],
+  "evidencias": [
+    {"ref": "E1", "arquivo_linha": "triggers/<ObjetoTrigger>.trigger:3", "comprova": "after insert chama o handler"}
+  ],
+  "pendencias_org": [],
+  "observacoes": []
+}
