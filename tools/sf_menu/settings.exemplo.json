@@ -1,0 +1,27 @@
+{
+    "vsCodePosixDirProjSf": "/c/Users/YOUR_USER/Documents/SF/SEU_PROJETO",
+    "login": {
+        "dev": {
+            "aliasOrg": "SEU_ALIAS_DEV",
+            "urlLogin": "https://SUA_EMPRESA--seudev.sandbox.my.salesforce.com/"
+        }
+    },
+    "_listaOrgs": "não precisa de configuração adicional",
+    "_abrirOrgs": "não precisa de configuração adicional",
+    "_listarMetadados": "não precisa de configuração adicional",
+    "retrieve": {
+        "ambiente": "dev",
+        "dirManifest": "./manifest",
+        "arquivoManifest": "/package.xml"
+    },
+    "deploy": {
+        "ambiente": "dev",
+        "dirManifest": "./manifest",
+        "arquivoManifest": "/package.xml"
+    },
+    "flosum": {
+        "REPOSITORY": "REPOSITORIO",
+        "BRANCH": "BRANCH",
+        "TARGETPATH": "/TARGET/PATH"
+    }
+}
