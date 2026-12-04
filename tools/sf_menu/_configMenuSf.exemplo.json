@@ -1,0 +1,70 @@
+{
+    "_explanation": "Configuração do sfMenu.sh. Copie para _configMenuSf.json (na mesma pasta do script) e troque os valores. Chaves que começam com _ são comentários.",
+    "vscodeInfo": {
+        "_explanation": "Pasta (formato posix do Git Bash) onde ficam os seus projetos Salesforce. O caminho de cada projeto é vscodePosixDir + dirPosixProjSf.",
+        "vscodePosixDir": "/c/Users/YOUR_USER/sf"
+    },
+    "orgSfInfo": {
+        "_explanation": "Uma entrada por ambiente. Só o ambiente indicado em deployInfo.onlyEnvKey, com allowDeploy=true, aceita deploy.",
+        "env_dev": {
+            "_explanation": "Sandbox de desenvolvimento. Único ambiente com deploy liberado.",
+            "aliasOrg": "YOUR_DEV_ORG_ALIAS",
+            "urlLogin": "https://test.salesforce.com",
+            "username": "YOUR_USER@YOUR_ORG.dev",
+            "dirPosixProjSf": "/YOUR_PROJECT_DIR_ORG_DEV",
+            "manifestPath": "manifest/package.xml",
+            "allowDeploy": true
+        },
+        "env_test": {
+            "aliasOrg": "YOUR_TEST_ORG_ALIAS",
+            "urlLogin": "https://test.salesforce.com",
+            "username": "YOUR_USER@YOUR_ORG.test",
+            "dirPosixProjSf": "/YOUR_PROJECT_DIR_ORG_TEST",
+            "manifestPath": "manifest/package.xml",
+            "allowDeploy": false
+        },
+        "env_uat": {
+            "aliasOrg": "YOUR_UAT_ORG_ALIAS",
+            "urlLogin": "https://test.salesforce.com",
+            "username": "YOUR_USER@YOUR_ORG.uat",
+            "dirPosixProjSf": "/YOUR_PROJECT_DIR_ORG_UAT",
+            "manifestPath": "manifest/package.xml",
+            "allowDeploy": false
+        },
+        "env_prd": {
+            "_explanation": "Produção: só leitura (login, listagem, retrieve). Deploy sempre bloqueado.",
+            "aliasOrg": "YOUR_PROD_ORG_ALIAS",
+            "urlLogin": "https://login.salesforce.com",
+            "username": "YOUR_USER@YOUR_ORG.com",
+            "dirPosixProjSf": "/YOUR_PROJECT_DIR_ORG_PRD",
+            "manifestPath": "manifest/package.xml",
+            "allowDeploy": false
+        }
+    },
+    "deployInfo": {
+        "_explanation": "Regras do deploy. onlyEnvKey precisa ser um ambiente de sandbox; o script também confere na org se a URL é de sandbox.",
+        "onlyEnvKey": "env_dev",
+        "testLevel": "NoTestRun",
+        "waitMinutes": 30
+    },
+    "metadataInfo": {
+        "_explanation": "Tipos oferecidos como atalho na listagem de componentes.",
+        "favoriteTypes": ["ApexClass", "ApexTrigger", "Flow", "CustomObject", "LightningComponentBundle", "CustomMetadata", "NamedCredential", "ExternalCredential", "PermissionSet"]
+    },
+    "flosumInfo": {
+        "_explanation": "Comandos do Flosum. Preencha commandTemplates com os comandos que a sua empresa usa (documentação do Flosum). Marcadores aceitos: {REPO}, {BRANCH}, {DESTINO}, {ORG}. Comando vazio = opção desativada.",
+        "commandTemplates": {
+            "login": "",
+            "cloneRepository": "",
+            "cloneBranch": ""
+        },
+        "flosumOrgAlias": "",
+        "defaultRepository": "",
+        "defaultBranch": "",
+        "destinationPosixDir": "/c/Users/YOUR_USER/sf/flosum"
+    },
+    "logInfo": {
+        "_explanation": "Cada comando executado pelo menu gera um log com data e hora nesta pasta (relativa à pasta do script).",
+        "logPosixDir": "./logs_menuSf"
+    }
+}
